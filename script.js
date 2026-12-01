@@ -64,6 +64,7 @@
 
   var cur = 1, preloaded = null;
   function show(n) {
+    var prevScrollY = window.scrollY; // 스크롤 유지
     cur = Math.max(1, Math.min(count, n));
     stage.textContent = '';
     stage.appendChild(img(cur, true));
@@ -73,6 +74,9 @@
     leftBtn.disabled = leftIsNext ? cur >= count : cur <= 1;
     rightBtn.disabled = leftIsNext ? cur <= 1 : cur >= count;
     if (cur < count) { preloaded = img(cur + 1, true); }   // 다음 장 미리 불러오기
+    requestAnimationFrame(function () { // ← 여기부터
+      window.scrollTo(0, prevScrollY);  // ← 여기까지
+    });                                 // ← 추가됨
   }
   function press(side) {                         // side: 'left' | 'right'
     var forward = (side === 'right') !== rtl;
