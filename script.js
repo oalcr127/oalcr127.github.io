@@ -4,7 +4,7 @@
   var folder = r.dataset.folder, count = parseInt(r.dataset.count, 10) || 0;
   var ext = r.dataset.ext || 'jpg', alt = r.dataset.alt || '';
   var lang = document.documentElement.lang;
-  var rtl = lang === 'ja';                       // 일본어는 오른쪽 → 왼쪽으로 넘겨요
+  var rtl = false;                               // 한국식(왼쪽 → 오른쪽)으로 넘겨요. 일본식으로 하려면 false를 true로 바꾸세요.
   var T = lang === 'ja' ? { scroll: 'スクロール', flip: 'めくる', prev: '前へ', next: '次へ' }
         : lang === 'en' ? { scroll: 'Scroll', flip: 'Flip pages', prev: 'Previous', next: 'Next' }
         : { scroll: '스크롤로 보기', flip: '넘겨보기', prev: '이전', next: '다음' };
