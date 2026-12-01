@@ -47,3 +47,13 @@ footer{border-top:2px solid var(--line);padding:1.5rem 1.25rem;font-size:.9rem;t
 .counter{min-width:5rem;text-align:center;font-weight:500}
 main.reader>*{min-width:0}
 .flip,.stage{max-width:100%}
+#reader .stage {
+  min-height: 60vh; /* 페이지가 바뀌어도 영역 높이가 급격히 줄어들지 않게 유지 */
+}
+
+#reader .stage img {
+  max-height: 85vh;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+}
