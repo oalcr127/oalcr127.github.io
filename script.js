@@ -67,16 +67,20 @@
     var prevScrollY = window.scrollY; // 스크롤 유지
     cur = Math.max(1, Math.min(count, n));
     stage.textContent = '';
-    stage.appendChild(img(cur, true));
+ var currentImg = img(cur, true);
+    stage.textContent = '';
+    stage.appendChild(currentImg);
     counter.textContent = cur + ' / ' + count;
     // 왼쪽/오른쪽 버튼이 더 갈 곳이 없으면 비활성화
     var leftIsNext = rtl;
     leftBtn.disabled = leftIsNext ? cur >= count : cur <= 1;
     rightBtn.disabled = leftIsNext ? cur <= 1 : cur >= count;
     if (cur < count) { preloaded = img(cur + 1, true); }   // 다음 장 미리 불러오기
-    requestAnimationFrame(function () { // ← 여기부터
-      window.scrollTo(0, prevScrollY);  // ← 여기까지
-    });                                 // ← 추가됨
+    function keepScroll() {
+      window.scrollTo({ top: prevScrollY, left: 0, behavior: 'instant' });
+    }
+    requestAnimationFrame(keepScroll);
+    currentImg.addEventListener('load', keepScroll);
   }
   function press(side) {                         // side: 'left' | 'right'
     var forward = (side === 'right') !== rtl;
