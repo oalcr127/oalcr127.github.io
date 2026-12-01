@@ -29,3 +29,21 @@ figcaption{margin-top:.4rem;font-size:.85rem;opacity:.75;text-align:right}
 .missing{aspect-ratio:2/3;border:2px dashed var(--line);display:grid;place-items:center;text-align:center;padding:1rem;font-size:.9rem}
 footer{border-top:2px solid var(--line);padding:1.5rem 1.25rem;font-size:.9rem;text-align:center}
 @media (max-width:520px){nav a{margin-left:.6rem;font-size:.9rem}}
+
+/* 넘겨보기 */
+.toolbar{display:flex;justify-content:flex-end}
+.btn{font:inherit;font-weight:500;color:var(--ink);background:var(--paper);border:2px solid var(--line);padding:.35rem .9rem;cursor:pointer}
+.btn:hover:not(:disabled){background-image:radial-gradient(var(--tone) 1.4px,transparent 1.6px);background-size:9px 9px}
+.btn:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.btn:disabled{opacity:.35;cursor:default}
+.scrollbox{display:grid;gap:2.5rem}
+.scrollbox[hidden],.flip[hidden]{display:none}
+.stage{display:flex;justify-content:center;cursor:pointer;touch-action:pan-y}
+.stage:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+.stage img{max-width:100%;max-height:calc(100vh - 9.5rem);width:auto;height:auto;border:2px solid var(--line);background:#fff;display:block}
+.stage .missing{width:min(100%,420px)}
+.flipnav{display:flex;justify-content:center;align-items:center;gap:1.2rem;margin-top:1rem}
+.flipnav .btn{font-size:1.4rem;line-height:1;padding:.4rem 1.1rem}
+.counter{min-width:5rem;text-align:center;font-weight:500}
+main.reader>*{min-width:0}
+.flip,.stage{max-width:100%}
